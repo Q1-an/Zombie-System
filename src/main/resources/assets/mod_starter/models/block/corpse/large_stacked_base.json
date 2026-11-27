@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": { "particle": "mod_starter:block/zombie_corpse", "corpse": "mod_starter:block/zombie_corpse" },
+  "elements": [
+    {"from":[2.35,0,2.5300000000000002],"to":[13.65,1.254,13.42],"faces":{"north":{"uv":[8,0,10,2],"texture":"#corpse"},"east":{"uv":[8,0,10,2],"texture":"#corpse"},"south":{"uv":[8,0,10,2],"texture":"#corpse"},"west":{"uv":[8,0,10,2],"texture":"#corpse"},"up":{"uv":[0,0,2,2],"texture":"#corpse"},"down":{"uv":[8,0,10,2],"texture":"#corpse"}}},
+    {"from":[2.8000000000000003,0.36,2.35],"to":[11.950000000000001,2.2,4],"faces":{"north":{"uv":[0,0,2,2],"texture":"#corpse"},"east":{"uv":[0,0,2,2],"texture":"#corpse"},"south":{"uv":[0,0,2,2],"texture":"#corpse"},"west":{"uv":[0,0,2,2],"texture":"#corpse"},"up":{"uv":[2,0,4,2],"texture":"#corpse"},"down":{"uv":[0,0,2,2],"texture":"#corpse"}}},
+    {"from":[11.9,0.12,3.9000000000000004],"to":[13.8,1.804,12.9],"faces":{"north":{"uv":[6,0,8,2],"texture":"#corpse"},"east":{"uv":[6,0,8,2],"texture":"#corpse"},"south":{"uv":[6,0,8,2],"texture":"#corpse"},"west":{"uv":[6,0,8,2],"texture":"#corpse"},"up":{"uv":[8,0,10,2],"texture":"#corpse"},"down":{"uv":[6,0,8,2],"texture":"#corpse"}}},
+    {"from":[4.25,0.17,12.4],"to":[12.35,1.6280000000000001,13.77],"faces":{"north":{"uv":[8,0,10,2],"texture":"#corpse"},"east":{"uv":[8,0,10,2],"texture":"#corpse"},"south":{"uv":[8,0,10,2],"texture":"#corpse"},"west":{"uv":[8,0,10,2],"texture":"#corpse"},"up":{"uv":[4,2,6,4],"texture":"#corpse"},"down":{"uv":[8,0,10,2],"texture":"#corpse"}}}
+  ]
+}

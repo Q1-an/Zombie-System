@@ -1,0 +1,68 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+version = project.mod_version
+group = 'com.example'
+
+repositories {
+    mavenCentral()
+    exclusiveContent {
+        forRepository {
+            maven { url = 'https://cursemaven.com' }
+        }
+        filter {
+            includeModule('curse.maven', 'timeless-and-classics-zero-1028108')
+            includeModule('curse.maven', 'jade-324717')
+        }
+    }
+}
+
+dependencies {
+    runtimeOnly "curse.maven:timeless-and-classics-zero-1028108:${project.tacz_file_id}"
+    def localJade = file('libs/Jade-1.21.1-NeoForge-15.10.6.jar')
+    def jade = localJade.isFile() ? files(localJade) : 'curse.maven:jade-324717:8591319'
+    compileOnly jade
+    runtimeOnly jade
+}
+
+neoForge {
+    version = project.neo_version
+
+    runs {
+        client {
+            client()
+            gameDirectory = project.file("run/neoforge-${project.minecraft_version}")
+        }
+    }
+
+    mods {
+        mod_starter {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+def metadata = [
+    mod_version: project.mod_version,
+    minecraft_version: project.minecraft_version,
+    neo_version: project.neo_version,
+    tacz_version: project.tacz_version
+]
+
+processResources {
+    inputs.properties metadata
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand metadata
+    }
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+}

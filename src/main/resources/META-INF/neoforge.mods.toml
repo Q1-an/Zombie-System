@@ -1,0 +1,39 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "mod_starter"
+version = "${mod_version}"
+displayName = "Zombie System"
+
+[[mixins]]
+config = "mod_starter.mixins.json"
+
+[[dependencies.mod_starter]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraft_version}]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.mod_starter]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neo_version},21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.mod_starter]]
+modId = "tacz"
+type = "required"
+versionRange = "[${tacz_version}]"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.mod_starter]]
+modId = "jade"
+type = "optional"
+versionRange = "[15.10.6,16)"
+ordering = "AFTER"
+side = "BOTH"

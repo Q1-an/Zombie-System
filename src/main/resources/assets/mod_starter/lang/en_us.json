@@ -1,0 +1,16 @@
+{
+  "itemGroup.mod_starter": "Zombie System",
+  "config.jade.plugin_mod_starter.block_health": "Block HP",
+  "tooltip.mod_starter.block_health": "Block HP: %1$s / %2$s",
+  "block.mod_starter.zombie_corpse": "Zombie Remains",
+  "block.mod_starter.zombie_corpse.size.1": "Small Zombie Remains",
+  "block.mod_starter.zombie_corpse.size.2": "Medium Zombie Remains",
+  "block.mod_starter.zombie_corpse.size.3": "Large Zombie Remains",
+  "entity.mod_starter.medium_zombie": "Ordinary Zombie",
+  "entity.mod_starter.agile_zombie": "Agile Zombie",
+  "item.mod_starter.medium_zombie_spawn_egg": "Ordinary Zombie Spawn Egg",
+  "item.mod_starter.agile_zombie_spawn_egg": "Agile Zombie Spawn Egg",
+  "entity.mod_starter.vomiter": "Vomiter",
+  "item.mod_starter.vomiter_spawn_egg": "Vomiter Spawn Egg",
+  "effect.mod_starter.bile_coated": "Bile Coated"
+}

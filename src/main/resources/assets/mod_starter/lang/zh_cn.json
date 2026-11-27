@@ -1,0 +1,16 @@
+{
+  "itemGroup.mod_starter": "Zombie System",
+  "config.jade.plugin_mod_starter.block_health": "方块 HP",
+  "tooltip.mod_starter.block_health": "方块 HP：%1$s / %2$s",
+  "block.mod_starter.zombie_corpse": "僵尸尸块",
+  "block.mod_starter.zombie_corpse.size.1": "小型僵尸尸块",
+  "block.mod_starter.zombie_corpse.size.2": "中型僵尸尸块",
+  "block.mod_starter.zombie_corpse.size.3": "大型僵尸尸块",
+  "entity.mod_starter.medium_zombie": "普通僵尸",
+  "entity.mod_starter.agile_zombie": "敏捷型僵尸",
+  "item.mod_starter.medium_zombie_spawn_egg": "普通僵尸刷怪蛋",
+  "item.mod_starter.agile_zombie_spawn_egg": "敏捷型僵尸刷怪蛋",
+  "entity.mod_starter.vomiter": "呕吐者",
+  "item.mod_starter.vomiter_spawn_egg": "呕吐者刷怪蛋",
+  "effect.mod_starter.bile_coated": "胆汁沾染"
+}
