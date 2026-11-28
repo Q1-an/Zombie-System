@@ -23,7 +23,9 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
 final class VomiterZombie extends ZombiePrototype.SizedZombie {
-    static final float SCALE = 2.2F;
+    // In the neutral pose, the model's feet are at Y=24 and its head starts at Y=-5.9.
+    static final float STANDING_HEIGHT = 29.9F / 16.0F;
+    static final float SCALE = 4.0F / STANDING_HEIGHT;
     private static final double VOMIT_RANGE = 7;
     private static final double BURST_RADIUS = 4;
     private static final int WINDUP_TICKS = 20;
@@ -69,6 +71,7 @@ final class VomiterZombie extends ZombiePrototype.SizedZombie {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        updateSavedDefaultScale(SCALE, 2.2F);
         cooldown = Math.max(0, tag.getInt("VomitCooldown"));
     }
 

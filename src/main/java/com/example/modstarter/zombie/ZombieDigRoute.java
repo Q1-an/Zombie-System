@@ -32,7 +32,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 final class ZombieDigRoute {
     private static final int MAX_EXPANSIONS = 480;
-    private static final int EXPANSIONS_PER_LEVEL_TICK = 960;
+    private static final int WALK_PLANS_PER_LEVEL_TICK = 6;
     private static final double CONTACT_MARGIN = 1.0E-5;
     private static final Map<ServerLevel, SearchBudget> BUDGETS = new WeakHashMap<>();
 
@@ -58,20 +58,31 @@ final class ZombieDigRoute {
         this.speed = walkSpeed(zombie);
     }
 
-    static boolean hasSearchBudget(ServerLevel level) {
-        SearchBudget budget = BUDGETS.get(level);
-        return budget == null || budget.tick != level.getGameTime() || budget.remaining > 0;
+    static boolean tryScheduleWalkPlan(ServerLevel level) {
+        SearchBudget budget = budgetForTick(level);
+        if (budget.walkPlans == 0) {
+            return false;
+        }
+        budget.walkPlans--;
+        return true;
     }
 
-    static List<Step> find(ServerLevel level, Zombie zombie, Vec3 target, double maxTicks, Predicate<BlockPos> canDig) {
+    static boolean hasSearchBudget(ServerLevel level) {
+        return budgetForTick(level).remaining == MAX_EXPANSIONS;
+    }
+
+    private static SearchBudget budgetForTick(ServerLevel level) {
         SearchBudget budget = BUDGETS.computeIfAbsent(level, ignored -> new SearchBudget());
         if (budget.tick != level.getGameTime()) {
             budget.tick = level.getGameTime();
-            budget.remaining = EXPANSIONS_PER_LEVEL_TICK;
+            budget.remaining = MAX_EXPANSIONS;
+            budget.walkPlans = WALK_PLANS_PER_LEVEL_TICK;
         }
-        if (budget.remaining == 0) {
-            return List.of();
-        }
+        return budget;
+    }
+
+    static List<Step> find(ServerLevel level, Zombie zombie, Vec3 target, double maxTicks, Predicate<BlockPos> canDig) {
+        SearchBudget budget = budgetForTick(level);
         return new ZombieDigRoute(level, zombie, target, canDig).search(budget, maxTicks);
     }
 
@@ -299,5 +310,6 @@ final class ZombieDigRoute {
     private static final class SearchBudget {
         private long tick = Long.MIN_VALUE;
         private int remaining;
+        private int walkPlans;
     }
 }

@@ -4,6 +4,7 @@ import com.example.modstarter.blockhealth.BlockHealth;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.protocol.game.ClientboundLevelEventPacket;
 import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -117,7 +118,7 @@ abstract class ServerPlayerGameModeMixin {
         modStarter$lastHitTick = level.getGameTime();
         // Zero-hardness blocks have infinite vanilla progress, which represents one complete hit.
         double amount = max * Math.min(1.0, state.getDestroyProgress(player, level, pos));
-        return !(amount > 0) || BlockHealth.hit(level, pos, state, amount, () -> modStarter$finishBreak(pos))
+        return !(amount > 0) || BlockHealth.hit(level, pos, state, amount, () -> modStarter$finishBreak(pos, state))
                 == BlockHealth.HitResult.DAMAGED;
     }
 
@@ -138,10 +139,15 @@ abstract class ServerPlayerGameModeMixin {
     }
 
     @Unique
-    private boolean modStarter$finishBreak(BlockPos pos) {
+    private boolean modStarter$finishBreak(BlockPos pos, BlockState state) {
         modStarter$authorizedBreak = pos;
         try {
-            return destroyBlock(pos);
+            boolean destroyed = destroyBlock(pos);
+            if (destroyed && level.getBlockState(pos) != state) {
+                // Vanilla excludes the miner from this event because its client normally predicts the break.
+                player.connection.send(new ClientboundLevelEventPacket(2001, pos, Block.getId(state), false));
+            }
+            return destroyed;
         } finally {
             modStarter$authorizedBreak = null;
         }

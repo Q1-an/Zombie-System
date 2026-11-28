@@ -21,6 +21,9 @@ final class ZombiePrototypeClient {
 
     @SubscribeEvent
     static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(ZombiePrototype.TANK.get(), TankRenderer::new);
+        event.registerEntityRenderer(ZombiePrototype.CHARGER.get(), ChargerRenderer::new);
+        event.registerEntityRenderer(ZombiePrototype.HUNTER.get(), HunterRenderer::new);
         event.registerEntityRenderer(ZombiePrototype.VOMITER.get(), VomiterRenderer::new);
         event.registerEntityRenderer(ZombiePrototype.MEDIUM_ZOMBIE.get(), OrdinaryZombieRenderer::new);
         event.registerEntityRenderer(ZombiePrototype.AGILE_ZOMBIE.get(), OrdinaryZombieRenderer::new);

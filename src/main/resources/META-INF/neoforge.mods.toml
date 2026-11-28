@@ -25,15 +25,15 @@ ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.mod_starter]]
-modId = "tacz"
-type = "required"
-versionRange = "[${tacz_version}]"
+modId = "jade"
+type = "optional"
+versionRange = "[15.10.6,16)"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.mod_starter]]
-modId = "jade"
-type = "optional"
-versionRange = "[15.10.6,16)"
+modId = "geckolib"
+type = "required"
+versionRange = "[4.9.4,5)"
 ordering = "AFTER"
 side = "BOTH"

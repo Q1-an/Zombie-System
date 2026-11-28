@@ -64,7 +64,7 @@ final class ZombieDigGoal extends Goal {
         walkEvaluator.setCanOpenDoors(false);
         zombie.stopInPlace();
         zombie.setAggressive(true);
-        nextPlan = level.getGameTime() + zombie.getRandom().nextInt(5);
+        nextPlan = level.getGameTime() + zombie.getRandom().nextInt(12);
     }
 
     @Override
@@ -104,8 +104,11 @@ final class ZombieDigGoal extends Goal {
             resetRoute();
             nextPlan = now;
         }
+        if (now >= nextPlan && !ZombieDigRoute.tryScheduleWalkPlan(level)) {
+            nextPlan = now + 1 + zombie.getRandom().nextInt(4);
+        }
         if (now >= nextPlan) {
-            nextPlan = now + 18 + zombie.getRandom().nextInt(8);
+            nextPlan = now + 26 + zombie.getRandom().nextInt(12);
             Path walking = zombie.getNavigation().createPath(target, 0);
             double walkingTicks = walking != null && walking.canReach()
                     ? ZombieDigRoute.vanillaTicks(zombie, walking) : Double.POSITIVE_INFINITY;

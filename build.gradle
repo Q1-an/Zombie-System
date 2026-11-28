@@ -8,19 +8,23 @@ group = 'com.example'
 
 repositories {
     mavenCentral()
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup('maven.modrinth') }
+    }
     exclusiveContent {
         forRepository {
             maven { url = 'https://cursemaven.com' }
         }
         filter {
-            includeModule('curse.maven', 'timeless-and-classics-zero-1028108')
             includeModule('curse.maven', 'jade-324717')
         }
     }
 }
 
 dependencies {
-    runtimeOnly "curse.maven:timeless-and-classics-zero-1028108:${project.tacz_file_id}"
+    def localGeckoLib = file('libs/geckolib-neoforge-1.21.1-4.9.4.jar')
+    implementation(localGeckoLib.isFile() ? files(localGeckoLib) : 'maven.modrinth:geckolib:nxAPSFAR')
     def localJade = file('libs/Jade-1.21.1-NeoForge-15.10.6.jar')
     def jade = localJade.isFile() ? files(localJade) : 'curse.maven:jade-324717:8591319'
     compileOnly jade
@@ -47,8 +51,7 @@ neoForge {
 def metadata = [
     mod_version: project.mod_version,
     minecraft_version: project.minecraft_version,
-    neo_version: project.neo_version,
-    tacz_version: project.tacz_version
+    neo_version: project.neo_version
 ]
 
 processResources {

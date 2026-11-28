@@ -62,7 +62,7 @@ public final class ZombiePrototype {
             registerZombie("agile_zombie", 1.99F / AGILE_SCALE, 1.81F / AGILE_SCALE);
     static final Supplier<EntityType<VomiterZombie>> VOMITER = ENTITIES.register("vomiter", () ->
             EntityType.Builder.of(VomiterZombie::new, MobCategory.MONSTER)
-                    .sized(1.12F, 1.94F).eyeHeight(1.67F).clientTrackingRange(10)
+                    .sized(1.12F, VomiterZombie.STANDING_HEIGHT).eyeHeight(1.67F).clientTrackingRange(10)
                     .build(ModStarter.MOD_ID + ":vomiter"));
     private static final DeferredItem<DeferredSpawnEggItem> MEDIUM_EGG =
             registerEgg("medium_zombie_spawn_egg", MEDIUM_ZOMBIE, 0x3C7043, 0x478D9B);
@@ -70,6 +70,24 @@ public final class ZombiePrototype {
             registerEgg("agile_zombie_spawn_egg", AGILE_ZOMBIE, 0x404E51, 0xBAA188);
     private static final DeferredItem<DeferredSpawnEggItem> VOMITER_EGG =
             registerEgg("vomiter_spawn_egg", VOMITER, 0x485035, 0x9AAB46);
+    static final Supplier<EntityType<HunterZombie>> HUNTER = ENTITIES.register("hunter", () ->
+            EntityType.Builder.of(HunterZombie::new, MobCategory.MONSTER)
+                    .sized(0.49F, 1.95F).eyeHeight(1.72F).clientTrackingRange(10)
+                    .build(ModStarter.MOD_ID + ":hunter"));
+    private static final DeferredItem<DeferredSpawnEggItem> HUNTER_EGG =
+            registerEgg("hunter_spawn_egg", HUNTER, 0x30303D, 0x68505C);
+    static final Supplier<EntityType<TankZombie>> TANK = ENTITIES.register("tank", () ->
+            EntityType.Builder.of(TankZombie::new, MobCategory.MONSTER)
+                    .sized(1.28F, 2.0F).eyeHeight(1.72F).clientTrackingRange(16)
+                    .build(ModStarter.MOD_ID + ":tank"));
+    private static final DeferredItem<DeferredSpawnEggItem> TANK_EGG =
+            registerEgg("tank_spawn_egg", TANK, 0x574740, 0xA89C87);
+    static final Supplier<EntityType<ChargerZombie>> CHARGER = ENTITIES.register("charger", () ->
+            EntityType.Builder.of(ChargerZombie::new, MobCategory.MONSTER)
+                    .sized(1.16F, 2.0F).eyeHeight(1.76F).clientTrackingRange(16)
+                    .build(ModStarter.MOD_ID + ":charger"));
+    private static final DeferredItem<DeferredSpawnEggItem> CHARGER_EGG =
+            registerEgg("charger_spawn_egg", CHARGER, 0x8B6135, 0x683F3A);
 
     private ZombiePrototype() {}
 
@@ -108,6 +126,9 @@ public final class ZombiePrototype {
         output.accept(MEDIUM_EGG.get());
         output.accept(AGILE_EGG.get());
         output.accept(VOMITER_EGG.get());
+        output.accept(HUNTER_EGG.get());
+        output.accept(TANK_EGG.get());
+        output.accept(CHARGER_EGG.get());
         output.accept(createCorpseStack(1));
         output.accept(createCorpseStack(2));
         output.accept(createCorpseStack(3));
@@ -130,6 +151,23 @@ public final class ZombiePrototype {
                 .add(Attributes.MAX_HEALTH, 38)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.4)
                 .add(Attributes.SCALE, VomiterZombie.SCALE).build());
+        event.put(HUNTER.get(), Zombie.createAttributes()
+                .add(Attributes.MOVEMENT_SPEED, 0.23F * 1.8)
+                .add(Attributes.SCALE, 1.5).build());
+        event.put(TANK.get(), Zombie.createAttributes()
+                .add(Attributes.MAX_HEALTH, 120)
+                .add(Attributes.ATTACK_DAMAGE, 16)
+                .add(Attributes.MOVEMENT_SPEED, 0.16)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.9)
+                .add(Attributes.ATTACK_KNOCKBACK, 3.5)
+                .add(Attributes.SCALE, TankZombie.SCALE).build());
+        event.put(CHARGER.get(), Zombie.createAttributes()
+                .add(Attributes.MAX_HEALTH, 84)
+                .add(Attributes.ATTACK_DAMAGE, 14)
+                .add(Attributes.MOVEMENT_SPEED, 0.19)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.7)
+                .add(Attributes.ATTACK_KNOCKBACK, 2.0)
+                .add(Attributes.SCALE, ChargerZombie.SCALE).build());
     }
 
     private static void configureFallingCorpse(EntityJoinLevelEvent event) {
@@ -143,7 +181,8 @@ public final class ZombiePrototype {
 
     private static void attachDigGoal(EntityJoinLevelEvent event) {
         if (!(event.getLevel() instanceof ServerLevel level) || !(event.getEntity() instanceof Zombie zombie)
-                || !isPrototypeZombie(zombie) || zombie instanceof VomiterZombie) {
+                || !isPrototypeZombie(zombie) || zombie instanceof VomiterZombie
+                || zombie instanceof HunterZombie || zombie instanceof TankZombie || zombie instanceof ChargerZombie) {
             return;
         }
         if (zombie.getType() == EntityType.ZOMBIE || zombie.getType() == MEDIUM_ZOMBIE.get()) {
@@ -225,6 +264,8 @@ public final class ZombiePrototype {
 
         if (zombie instanceof VomiterZombie vomiter) {
             vomiter.burst(level);
+        }
+        if (zombie instanceof VomiterZombie || zombie instanceof TankZombie || zombie instanceof ChargerZombie) {
             int count = zombie.getRandom().nextIntBetweenInclusive(3, 5);
             CorpsePile.scatterLargeCorpses(level, zombie, CORPSE.get(), count);
             return;
@@ -293,6 +334,17 @@ public final class ZombiePrototype {
     static class SizedZombie extends Zombie {
         SizedZombie(EntityType<? extends Zombie> type, Level level) {
             super(type, level);
+        }
+
+        protected final void updateSavedDefaultScale(float currentScale, float... previousScales) {
+            var scale = getAttribute(Attributes.SCALE);
+            if (scale == null) return;
+            for (float previousScale : previousScales) {
+                if (scale.getBaseValue() == previousScale) {
+                    scale.setBaseValue(currentScale);
+                    return;
+                }
+            }
         }
 
         @Override

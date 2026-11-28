@@ -12,5 +12,11 @@
   "item.mod_starter.agile_zombie_spawn_egg": "敏捷型僵尸刷怪蛋",
   "entity.mod_starter.vomiter": "呕吐者",
   "item.mod_starter.vomiter_spawn_egg": "呕吐者刷怪蛋",
-  "effect.mod_starter.bile_coated": "胆汁沾染"
+  "effect.mod_starter.bile_coated": "胆汁沾染",
+  "entity.mod_starter.hunter": "猎手",
+  "item.mod_starter.hunter_spawn_egg": "猎手刷怪蛋",
+  "entity.mod_starter.tank": "坦克",
+  "item.mod_starter.tank_spawn_egg": "坦克刷怪蛋",
+  "entity.mod_starter.charger": "暴冲者",
+  "item.mod_starter.charger_spawn_egg": "暴冲者刷怪蛋"
 }

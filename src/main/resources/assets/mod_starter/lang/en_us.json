@@ -12,5 +12,11 @@
   "item.mod_starter.agile_zombie_spawn_egg": "Agile Zombie Spawn Egg",
   "entity.mod_starter.vomiter": "Vomiter",
   "item.mod_starter.vomiter_spawn_egg": "Vomiter Spawn Egg",
-  "effect.mod_starter.bile_coated": "Bile Coated"
+  "effect.mod_starter.bile_coated": "Bile Coated",
+  "entity.mod_starter.hunter": "Hunter",
+  "item.mod_starter.hunter_spawn_egg": "Hunter Spawn Egg",
+  "entity.mod_starter.tank": "Tank",
+  "item.mod_starter.tank_spawn_egg": "Tank Spawn Egg",
+  "entity.mod_starter.charger": "Charger",
+  "item.mod_starter.charger_spawn_egg": "Charger Spawn Egg"
 }

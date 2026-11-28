@@ -5,7 +5,6 @@ import com.example.modstarter.zombie.ZombiePrototype;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -23,7 +22,6 @@ public final class ModStarter {
     static {
         CREATIVE_TABS.register("main", () -> CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.mod_starter"))
-                .withTabsAfter(CreativeModeTabs.SPAWN_EGGS)
                 .icon(ZombiePrototype::creativeTabIcon)
                 .displayItems((parameters, output) -> ZombiePrototype.addCreativeItems(output))
                 .build());
